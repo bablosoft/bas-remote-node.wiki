@@ -23,39 +23,35 @@ client.runFunction('GoogleSearch', {Query: 'cats'})
 }
 ```
 ## Parallel function call
-```csharp
-var task1 = client.RunFunction("GoogleSearch", new Params {{"Query", "cats"}}).GetTask();
-var task2 = client.RunFunction("GoogleSearch", new Params {{"Query", "dogs"}}).GetTask();
-var result = await Task.WhenAll(task1, task2);
+```js
+const promise1 = client.runFunction('GoogleSearch', {Query: 'cats'});
+const promise2 = client.runFunction('GoogleSearch', {Query: 'dogs'});
 
-// Type of result is dynamic[] here.
-foreach (var taskResult in result)
-foreach (var link in taskResult)
-    Console.WriteLine(link);
+Promise.all([promise1, promise2]).then((results) => console.log(results));
 ```
 ## Handle errors
 
-You can also wrap your function call to **try/catch** block in order to handle possible errors that may be returned by function. All function errors represents by `FunctionException` class, that contains custom error message returned by your script.
+You can also wrap your function call to **try/catch** block in order to handle possible errors that may be returned by function. All function errors contains custom error message returned by your script.
 
-```csharp
+```js
 try
 {
-    var result = await client.RunFunction("NotExistingFunction", Params.Empty).GetTask();
-}
-catch (FunctionException ex)
-{
-    Console.WriteLine(ex.Message);
+    const result = await client.runFunction('NotExistingFunction');
+} catch(err) {
+    console.log(err.message);
 }
 ```
 
 ## Function interruption
 
-`RunFunction` returns interface `IBasFunction` that contains `Stop()` method. By calling this method you can imeddiately stops function execution. It can be useful if you want to add timeouts to call your function or you don't want to wait for it to complete.
+```runFunction``` returns modified ```Promise``` that contains `stop()` method. By calling this method you can imeddiately stops function execution. It can be useful if you want to add timeouts to call your function or you don't want to wait for it to complete.
 
 In the example below, a function is called that takes a very long time, but we stop it after three seconds of waiting.
-```csharp
-var function = client.RunFunction("LongRunningFunction", Params.Empty);
+```js
+const resultPromise = client.runFunction('LongRunningFunction');
 
-await Task.Delay(5000);
-function.Stop();
+// Stop function execution after ten seconds
+setTimeout(() => {
+    resultPromise.Stop();
+}, 10000);
 ```
