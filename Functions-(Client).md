@@ -24,10 +24,15 @@ client.runFunction('GoogleSearch', {Query: 'cats'})
 ```
 ## Parallel function call
 ```js
+//Start functions
 const promise1 = client.runFunction('GoogleSearch', {Query: 'cats'});
 const promise2 = client.runFunction('GoogleSearch', {Query: 'dogs'});
 
-Promise.all([promise1, promise2]).then((results) => console.log(results));
+//Wait for both functions to finish
+const results = await Promise.all([promise1, promise2])
+
+//Output results
+results.forEach(result => console.log(result))
 ```
 ## Handle errors
 
