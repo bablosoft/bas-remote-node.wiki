@@ -46,7 +46,7 @@ try
 
 ```runFunction``` returns modified ```Promise``` that contains `stop()` method. By calling this method you can imeddiately stops function execution. It can be useful if you want to add timeouts to call your function or you don't want to wait for it to complete.
 
-In the example below, a function is called that takes a very long time, but we stop it after three seconds of waiting.
+In the example below, a function is called that takes a very long time, but we stop it after ten seconds of waiting.
 ```js
 const resultPromise = client.runFunction('LongRunningFunction');
 
