@@ -49,7 +49,7 @@ try
 
 ## Function interruption
 
-```runFunction``` returns modified ```Promise``` that contains `stop()` method. By calling this method you can imeddiately stops function execution. It can be useful if you want to add timeouts to call your function or you don't want to wait for it to complete.
+```runFunction``` returns modified ```Promise``` which contains `stop()` method. By calling this method you can immediately stop function execution. It can be useful if you want to add timeouts to call your function or you don't want to wait for it to complete.
 
 In the example below, a function is called that takes a very long time, but we stop it after ten seconds of waiting.
 ```js
