@@ -18,8 +18,10 @@ const result = await client.runFunction('GoogleSearch', { Query: 'cats' });
 console.log(result);
 
 // Run function and get result using 'then'
-await client.runFunction('GoogleSearch', { Query: 'cats' })
+const promise = client.runFunction('GoogleSearch', { Query: 'cats' })
     .then((links) => console.log(links));
+
+await promise;
 ```
 ## Parallel function call
 ```js
