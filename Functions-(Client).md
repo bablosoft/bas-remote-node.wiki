@@ -58,6 +58,6 @@ const resultPromise = client.runFunction('LongRunningFunction');
 
 // Stop function execution after ten seconds
 setTimeout(() => {
-    resultPromise.Stop();
+    resultPromise.stop();
 }, 10000);
 ```
