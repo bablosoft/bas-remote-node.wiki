@@ -13,12 +13,12 @@ const client = new BasRemoteClient({scriptName: 'TestRemoteControl'});
 
 await client.start();
 
-// Run function using await
-const result = await client.runFunction('GoogleSearch', {Query: 'cats'});
+// Run function using and get result using 'await'
+const result = await client.runFunction('GoogleSearch', { Query: 'cats' });
 console.log(result);
 
-// Run function using then
-client.runFunction('GoogleSearch', {Query: 'cats'})
+// Run function using and get result using 'then'
+await client.runFunction('GoogleSearch', { Query: 'cats' })
     .then((links) => console.log(links));
 ```
 ## Parallel function call
