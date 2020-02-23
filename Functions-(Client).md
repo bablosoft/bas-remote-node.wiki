@@ -20,7 +20,6 @@ console.log(result);
 // Run function using then
 client.runFunction('GoogleSearch', {Query: 'cats'})
     .then((result) => console.log(result));
-}
 ```
 ## Parallel function call
 ```js
