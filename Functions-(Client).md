@@ -3,24 +3,23 @@
 If you want to run the function, and you do not need to control the lifetime of the threads, use **BasRemoteClient** instance for this. In this case, the client itself creates and terminates **BAS** threads to perform functions.
 
 The ```runFunction()``` method returns an modified ```Promise``` object.
-Using it, you can stop the execution of a running function (method ```stop()```), get the ID of the thread in which it was run, or get the function result using ```async/await``` or ```.then()/.catch()```.
+Using it, you can stop the execution of a running function, get the ID of the thread in which it was run, or get the function result using ```async/await``` or ```then/catch```.
 
 Take a look at the examples:
 
 ## Single function call
-```csharp
-using (var client = new BasRemoteClient(new Options {ScriptName = "TestRemoteControl"}))
-{
-    await client.Start();
+```js
+const client = new BasRemoteClient({scriptName: 'TestRemoteControl'});
 
-    // Call one function and get the result.
-    // Type of result is dynamic here.
-    var result = await client.RunFunction("GoogleSearch", new Params
-    {
-        {"Query", "cats"}
-    }).GetTask();
-    
-    Console.ReadKey();
+await client.start();
+
+// Run function using await
+const result = await client.runFunction('GoogleSearch', {Query: 'cats'});
+console.log(result);
+
+// Run function using then
+client.runFunction('GoogleSearch', {Query: 'cats'})
+    .then((result) => console.log(result));
 }
 ```
 ## Parallel function call
