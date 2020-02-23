@@ -42,7 +42,7 @@ You can also wrap your function call to **try/catch** block in order to handle p
 ```js
 try
 {
-    const result = await client.runFunction('NotExistingFunction');
+    await client.runFunction('NotExistingFunction');
 } catch(err) {
     console.log(err.message);
 }
