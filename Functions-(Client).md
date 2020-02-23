@@ -13,11 +13,11 @@ const client = new BasRemoteClient({scriptName: 'TestRemoteControl'});
 
 await client.start();
 
-// Run function using and get result using 'await'
+// Run function and get result using 'await'
 const result = await client.runFunction('GoogleSearch', { Query: 'cats' });
 console.log(result);
 
-// Run function using and get result using 'then'
+// Run function and get result using 'then'
 await client.runFunction('GoogleSearch', { Query: 'cats' })
     .then((links) => console.log(links));
 ```
