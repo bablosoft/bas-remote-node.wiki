@@ -17,7 +17,7 @@ const proxyIp = await thread.runFunction('CheckIp');
 thread.stop();
 ```
 
-Obviously, starting threads manually and calling functions through client is very similar. But in the case of a manual start, you can for example check if the thread is busy with work, and run the function if thread is free using ```isRunning``` property.
+Obviously, starting threads manually and calling functions through client is very similar. But in the case of a manual start, you can for example check if the thread is busy with function, and run the function if thread is free using ```isRunning``` property.
 
 ```js
 // Run function only if thread is free.
