@@ -54,7 +54,11 @@ try
 
 In the example below, a function is called that takes a very long time, but we stop it after ten seconds of waiting.
 ```js
-const resultPromise = client.runFunction('LongRunningFunction');
+const resultPromise = client.runFunction('LongRunningFunction')
+    .catch((err) => {
+        // Handle 'Task stopped manually' error.
+        console.log(err.message);
+    });
 
 // Stop function execution after ten seconds
 setTimeout(() => {
