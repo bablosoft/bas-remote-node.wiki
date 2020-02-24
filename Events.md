@@ -2,7 +2,7 @@
 
 You can subscribe to certain events that come from the script. Events can be very different - new messages in the log, notifications about the start and stop of threads and browsers etc.
 
-To do this, you can add event handler with ```client.on('messageReceived', listener)```:
+To do this, you can add event handler using ```client.on('messageReceived', listener)```:
 
 ```js
 const BasRemoteClient = require('bas-remote-node');
