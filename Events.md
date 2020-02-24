@@ -34,4 +34,8 @@ client.on('messageReceived', ({ type, data }) => {
 await client.start();
 // Perform any actions here
 ```
-You can also track message sending using ```client.on('messageSent', listener)```
+You can also track message sending using ```client.on('messageSent', listener)```:
+// Add event handler for outgoing messages.
+client.on('messageSent', ({ type, data }) => {
+    console.log(`Message [${type}]: ${data}`);
+});
