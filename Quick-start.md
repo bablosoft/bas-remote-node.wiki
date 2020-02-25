@@ -4,15 +4,19 @@ At the same time, remember to execute the ```close()``` method after completing 
 ```js
 const BasRemoteClient = require('bas-remote-node');
 
-const client = new BasRemoteClient({scriptName: 'TestRemoteControl'});
+async function main() {
+    const client = new BasRemoteClient({scriptName: 'TestRemoteControl'});
 
-// Initialize script (Required)
-await client.start();
+    // Initialize script (Required)
+    await client.start();
 
-// Permorm any actions here
+    // Permorm any actions here
 
-// Close client connection
-await client.close();
+    // Close client connection
+    await client.close();
+}
+
+main();
 ```
 **Options** object in client constructor contains properties that must be specified for working. 
 
