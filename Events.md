@@ -11,12 +11,12 @@ const client = new BasRemoteClient({scriptName: 'TestRemoteControl'});
 
 // Add event handler for log messages.
 client.on('messageReceived', ({ type, data }) => {
-    // Process only log event
+    // Process only log event.
     if (type === 'log') {
         // Retrieve log text.
         const { text } = data;
 
-        // Output text to the console
+        // Output text to the console.
         console.log(`[Log] - ${text}`);
     }
 });
@@ -32,7 +32,7 @@ client.on('messageReceived', ({ type, data }) => {
 });
 
 await client.start();
-// Perform any actions here
+// Perform any actions here.
 ```
 You can also track message sending using ```client.on('messageSent', listener)```:
 ```js
