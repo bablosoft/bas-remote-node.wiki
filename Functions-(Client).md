@@ -23,6 +23,7 @@ const promise = client.runFunction('GoogleSearch', { Query: 'cats' })
 
 await promise;
 ```
+
 ## Parallel function call
 ```js
 // Start functions.
@@ -35,6 +36,7 @@ const results = await Promise.all([promise1, promise2])
 // Output results.
 results.forEach(result => console.log(result))
 ```
+
 ## Handle errors
 
 You can also wrap your function call to **try/catch** block in order to handle possible errors that may be returned by function. All function errors contains custom error message returned by your script.
