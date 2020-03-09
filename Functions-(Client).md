@@ -13,11 +13,11 @@ const client = new BasRemoteClient({scriptName: 'TestRemoteControl'});
 
 await client.start();
 
-// Run function and get result using 'await'
+// Run function and get result using 'await'.
 const result = await client.runFunction('GoogleSearch', { Query: 'cats' });
 console.log(result);
 
-// Run function and get result using 'then'
+// Run function and get result using 'then'.
 const promise = client.runFunction('GoogleSearch', { Query: 'cats' })
     .then((links) => console.log(links));
 
@@ -25,14 +25,14 @@ await promise;
 ```
 ## Parallel function call
 ```js
-//Start functions
+// Start functions.
 const promise1 = client.runFunction('GoogleSearch', {Query: 'cats'});
 const promise2 = client.runFunction('GoogleSearch', {Query: 'dogs'});
 
-//Wait for both functions to finish
+// Wait for both functions to finish.
 const results = await Promise.all([promise1, promise2])
 
-//Output results
+// Output results.
 results.forEach(result => console.log(result))
 ```
 ## Handle errors
@@ -60,7 +60,7 @@ const resultPromise = client.runFunction('LongRunningFunction')
         console.log(err.message);
     });
 
-// Stop function execution after ten seconds
+// Stop function execution after ten seconds.
 setTimeout(() => {
     resultPromise.stop();
 }, 10000);
