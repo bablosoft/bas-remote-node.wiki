@@ -42,8 +42,7 @@ results.forEach(result => console.log(result))
 You can also wrap your function call to **try/catch** block in order to handle possible errors that may be returned by function. All function errors contains custom error message returned by your script.
 
 ```js
-try
-{
+try {
     await client.runFunction('NotExistingFunction');
 } catch(err) {
     console.log(err.message);
